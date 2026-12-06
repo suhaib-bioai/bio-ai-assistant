@@ -1,0 +1,9 @@
+# Errors & Fixes Log
+# Errors: [how went wrong]
+Fix: [how I fixed it]
+Error: Activate.ps1 disabled on this system
+Fix: Ran Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+Error: pip install pyaudio failed to build wheel on python 3.15
+Fix: Ran pip install pyAudioWPatch  
+Errors: pyttsx3 goes silent after first reply inside a while loop on Windows
+Fix: put engine = pyttsx3.init() inside def speaks(text)
