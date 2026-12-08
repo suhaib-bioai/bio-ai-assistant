@@ -1,3 +1,4 @@
+import datetime
 import json
 import os
 
@@ -16,8 +17,22 @@ def save_log(data):
         json.dump(data, f, indent=2)
 
 
-if __name__ == "__main__":
+def log_hours(subject, hours):
     log = load_log()
-    log["2026-12-07"] = {"biology": 2.0, "physics": 1.5}
+    today = datetime.date.today().isoformat()
+    subject = subject.lower()
+
+    if today not in log:
+        log[today] = {}
+
+    old_hours = log[today].get(subject, 0.0)
+    log[today][subject] = round(old_hours + float(hours), 2)
     save_log(log)
-    print("Saved study log:", load_log())
+    return f"logged {hours} hours for {subject}. Toaday's total: {log[today][subject]} hours."
+
+
+if __name__ == "__main__":
+    print(log_hours("biology", 1.5))
+    print(log_hours("physics", 1.0))
+    print(log_hours("biology", 0.5))
+    print("Full log:", load_log())
