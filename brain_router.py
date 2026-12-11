@@ -1,3 +1,4 @@
+from skills.scorecard import log_hours, get_summary
 import datetime
 import webbrowser
 
@@ -28,6 +29,16 @@ def route_command(command):
     elif "namaz" in command or "prayer" in command:
         schedule = ", ".join(f"{k} at {v}" for k, v in NAMAZ_TIMES.items())
         return f"Today's Namaz schedule: {schedule}."
+    elif "study streak" in command or "study summary" in command:
+        return get_summary()
+    elif command.startswith("log "):
+        try:
+            parts = command.split()
+            hours = float(parts[1])
+            subject = parts[-1]
+            return log_hours(subject, hours)
+        except (ValueError, IndexError):
+            return "Please say something like: log 2 hours biology"
     elif "study" in command or "schedule" in command:
         return STUDY_PLAN
     elif "youtube" in command:
