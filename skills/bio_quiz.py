@@ -1,3 +1,4 @@
+import csv
 class DeckManager:
     def __init__(self):
         self.cards = [
@@ -19,6 +20,13 @@ class DeckManager:
             cards["score"] -= 1
             return f"Wrong! The answer is {cards['answer']}."
 
+    def export_csv(self, filename="bio_scores.csv"):
+        with open(filename, "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=["question", "answer", "score"])
+            writer.writeheader()
+            writer.writerows(self.cards)
+        return f"Saved scores to {filename}"
+
 
 if __name__ == "__main__":
     deck = DeckManager()
@@ -28,3 +36,4 @@ if __name__ == "__main__":
     print("New score:", cards["score"])
     print(deck.check_answer(cards, "mitochondria"))
     print("New score:", cards["score"])
+    print(deck.export_csv())
