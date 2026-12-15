@@ -1,4 +1,8 @@
 from skills.scorecard import log_hours, get_summary
+from skills.bio_quiz import DeckManager
+
+deck = DeckManager()
+active_card = None
 import datetime
 import webbrowser
 
@@ -15,7 +19,13 @@ STUDY_PLAN = (
     "FRIDAY: 2hr AI built. Daily focus: NSEB PHYSICS & MATH."
 )
 
+
 def route_command(command):
+    global active_card
+    if active_card is not None and command not in ("exit", "quit"):
+        result = deck.check_answer(active_card, command)
+        active_card = None
+        return result
     if "stop" in command or "exit" in command:
         return "EXIT"
     elif "hello" in command or "hi" in command:
@@ -47,6 +57,13 @@ def route_command(command):
     elif "google" in command:
         webbrowser.open("https://www.google.com")
         return "Opening Google, sir."
+    elif "quiz" in command:
+        active_card = deck.get_next_cards()
+        return active_card["question"]
+
+    elif "export" in command:
+        return deck.export_csv()
+    
     else:
         return "Sorry, I do recognize that command yet."
 
