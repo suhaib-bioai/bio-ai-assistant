@@ -1,5 +1,6 @@
 from skills.scorecard import log_hours, get_summary
 from skills.bio_quiz import DeckManager
+from skills.dna_tools import gc_content, reverse_complement, translate_dna
 
 deck = DeckManager()
 active_card = None
@@ -64,10 +65,22 @@ def route_command(command):
     elif "export" in command:
         return deck.export_csv()
     
+    elif command.startswith("gc "):
+        seq = command.split()[-1]
+        return f"GC content is {gc_content(seq)} percent."
+
+    elif command.startswith("complement "):
+        seq = command.split()[-1]
+        return f"Reverse complement is {reverse_complement(seq)}."
+
+    elif command.startswith("translate "):
+        seq = command.split()[-1]
+        return f"Protein sequence is {translate_dna(seq)}."
+
     else:
         return "Sorry, I do recognize that command yet."
 
 
 if __name__ == "__main__": 
-        for test in ["hello", "time", "namaz", "study"]:
-            print(f"Test '{test}'-> {route_command(test)}")
+    for test in ["hello", "time", "namaz", "study"]:
+        print(f"Test '{test}'-> {route_command(test)}")                 
